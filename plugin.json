@@ -1,0 +1,13 @@
+{
+  "name": "context-meter-pane",
+  "displayName": "Context Meter · 上下文水位仪",
+  "version": "1.1.0",
+  "description": "Minimalist bilingual (ZH/EN) live context watermark monitor for Antigravity by hooosberg. Tracks the 200K pricing cliff and 250K active cap with zero model token cost, 1-click handoff to a fresh 0-token chat, and native /compact copy.",
+  "author": "hooosberg",
+  "homepage": "https://hooosberg.com/",
+  "repository": "https://github.com/hooosberg/context-meter-pane",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开上下文水位仪侧边栏，查看当前聊天的实时 Token 水位和 200K 警戒线"
+  ]
+}

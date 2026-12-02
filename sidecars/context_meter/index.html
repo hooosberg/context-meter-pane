@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Context Meter · 上下文水位仪</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=7" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- 上半部分：极致精简的实时水位监测器 -->
+    <section class="panel main-panel" id="mainPanel">
+      <div class="head-row">
+        <div class="title-col">
+          <div class="title-wrap">
+            <span class="dot" id="stateDot"></span>
+            <span class="chat-title" id="chatTitle">正在读取当前对话…</span>
+          </div>
+          <div class="model-sub" id="modelName"></div>
+        </div>
+        <span class="pill green" id="levelPill">—</span>
+      </div>
+
+      <div class="hero-row">
+        <div class="pct" id="pctText">0%</div>
+        <div class="tok-sub">
+          <span id="tokUsed">0K</span>
+          <span class="sep">/</span>
+          <button class="max-chip" id="maxCycleBtn" type="button" title="点击切换窗口额度上限（250K / 200K / 1M）">250K</button>
+        </div>
+      </div>
+
+      <div class="bar-track">
+        <div class="bar-fill green" id="barFill" style="width: 0%"></div>
+        <div class="bar-mark" id="barMark" style="left: 80%"></div>
+      </div>
+      <div class="bar-scale">
+        <span>0%</span>
+        <span id="markLabel">警戒线 80% (200K)</span>
+        <span>100%</span>
+      </div>
+
+      <div class="meta-row">
+        <span><em id="lblCache">缓存</em> <b id="cacheVal">—</b></span>
+        <span><em id="lblInput">新算</em> <b id="inputVal">—</b></span>
+        <span><em id="lblSteps">步数</em> <b id="stepVal">—</b></span>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-main" id="handoffBtn" type="button">⚡ 摘要开新对话</button>
+        <button class="btn-ghost" id="copyBtn" type="button" title="复制 /compact 到剪贴板">复制 /compact</button>
+      </div>
+      <div class="status-hint" id="actionHint"></div>
+    </section>
+
+    <!-- 下半部分：可折叠的省额度小知识（默认收起，不喧宾夺主） -->
+    <details class="panel tips-card" id="tipsCard">
+      <summary class="tips-summary">
+        <span class="tips-title" id="tipsSummaryText">💡 为什么过 200K 掉额特别快？省额小知识</span>
+        <span class="tips-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="tips-body">
+        <ul class="tips-list" id="tipsList"></ul>
+        <a
+          class="guide-link ext-link"
+          id="guideLink"
+          href="https://hooosberg.com/blog/video-antigravity-quota-drain-fix-harness-guide/?kind=video"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📖 查看系统性优化 + 手动防烧完整指南 ↗
+        </a>
+      </div>
+    </details>
+
+    <!-- 底部：精巧作者签名栏 + 中/EN 切换 -->
+    <footer class="footer-bar">
+      <div class="footer-links">
+        <a class="ext-link brand-link" href="https://hooosberg.com/" target="_blank" rel="noopener noreferrer" id="siteLink">hooosberg.com</a>
+        <span class="f-dot">·</span>
+        <a class="ext-link" href="https://github.com/hooosberg/context-meter-pane" target="_blank" rel="noopener noreferrer" id="ghLink">GitHub</a>
+        <span class="f-dot">·</span>
+        <a class="ext-link" href="https://hooosberg.com/blog/video-antigravity-quota-drain-fix-harness-guide/?kind=video" target="_blank" rel="noopener noreferrer" id="articleShortLink">省额教程</a>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button" title="Switch Language / 切换中英文">EN</button>
+    </footer>
+  </div>
+
+  <script src="/app.js?v=7"></script>
+</body>
+</html>

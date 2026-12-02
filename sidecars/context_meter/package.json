@@ -1,0 +1,6 @@
+{
+  "name": "context_meter",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Live context watermark progress bar sidecar for Antigravity"
+}
